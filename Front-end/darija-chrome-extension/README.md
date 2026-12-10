@@ -5,8 +5,8 @@ It is a Manifest V3 extension that talks to the Spring Boot backend in this repo
 
 ## Install (developer mode)
 
-1. Start the backend (`mvn spring-boot:run -Dspring-boot.run.profiles=dev`, with `GEMINI_API_KEY` set).
-2. Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and choose this `chrome-extension/` folder.
+1. Start the backend from `Back-end/` (`mvn spring-boot:run -Dspring-boot.run.profiles=dev`, with `GEMINI_API_KEY` set).
+2. Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and choose this `darija-chrome-extension/` folder.
 3. Click the extension icon, keep `http://localhost:8080`, enter your username and password (dev profile: `student` / `changeme`)
    and press **Sign in**. No account yet? Press **Create account**.
 4. Select some text on any page, and the translation appears under the selection after a short pause.
@@ -45,14 +45,8 @@ Pass an explicit origin pattern (`chrome-extension://<your-extension-id>`) in `A
 
 ## Tests
 
-```bash
-cd chrome-extension && npm install && npm test
-```
-
-23 tests with Node's built-in runner: the popup in jsdom (typed text, limits, Ctrl+Enter, script toggle, copy, errors, draft), the service worker against a mocked `chrome` API and `fetch` (Basic auth incl. UTF-8
-passwords, error messages, cache, register) and the content script in jsdom (bubble, RTL/LTR, toggle, HTML-injection safety,
-auto-translate off, Esc/outside click, size limit, context-menu message).
-The extension itself was not loaded in a real Chrome while writing it; load it unpacked as described above to verify.
+No automated test runner is included in this repository. Load the extension unpacked as described above and verify the popup,
+selection bubble, context menu, authentication and error flows manually.
 
 ## Limitations
 

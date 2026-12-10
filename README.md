@@ -1,10 +1,3 @@
-<!--
-Images used by this README (put them in docs/images/):
-architecture.png, usecase.png, sequence-1-auth.png, sequence-2-llm.png, sequence-3-response.png,
-sequence-register.png, class-diagram.png, demo-login.png, demo-selection.png, demo-context-menu.png,
-demo-typed.png, demo-latin.png, demo-error.png, demo.gif (optional)
--->
-
 # Darija Translator
 
 Translate any text (English, French, Spanish, Arabic… or auto-detected) into **Moroccan Arabic (Darija)** with an LLM.
@@ -16,7 +9,7 @@ Built with **Spring Boot 3 (Java 21)** for a *Generative AI* course, with a **Ch
 - 🧩 **Chrome extension**: select text on any page and get the translation in a bubble
 - 📚 Swagger UI, Docker, Docker Compose, unit and integration tests
 
-![Architecture of the Darija Translator](architecture.jpg)
+![Architecture of the Darija Translator](Back-end/docs/images/architecture.jpg)
 
 ---
 
@@ -27,6 +20,7 @@ You need **JDK 21 + Maven 3.9+** (or just Docker) and a free [Gemini API key](ht
 **With Maven**
 
 ```bash
+cd Back-end
 export GEMINI_API_KEY=your-key
 mvn spring-boot:run -Dspring-boot.run.profiles=dev     # test user: student / changeme
 ```
@@ -34,6 +28,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev     # test user: student / ch
 **With Docker**
 
 ```bash
+cd Back-end
 cp .env.example .env        # fill in GEMINI_API_KEY, APP_USER, APP_PASSWORD
 docker compose up --build   # users are kept in the volume "darija-data"
 ```
@@ -53,22 +48,22 @@ Swagger UI: <http://localhost:8080/swagger-ui.html> (public in the `dev` profile
 ## Chrome extension
 
 1. Start the backend.
-2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the `chrome-extension/` folder.
+2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the `Front-end/darija-chrome-extension/` folder.
 3. Click the extension icon, sign in (`student` / `changeme` in dev) and select some text on any page.
 
-More details: [chrome-extension/README.md](chrome-extension/README.md).
+More details: [Front-end/darija-chrome-extension/README.md](Front-end/darija-chrome-extension/README.md).
 
 | Sign in from the popup | Select text on any page |
 |---|---|
-| ![Sign in](demo/demo1.png) | ![Selection and bubble](demo/demo2.png) |
+| ![Sign in](Front-end/darija-chrome-extension/demo/demo1.png) | ![Selection and bubble](Front-end/darija-chrome-extension/demo/demo2.png) |
 
 | Right-click menu | Type or paste text |
 |---|---|
-| ![Context menu](demo/demo3.png) | ![Typed text](demo/demo5.png) |
+| ![Context menu](Front-end/darija-chrome-extension/demo/demo3.png) | ![Typed text](Front-end/darija-chrome-extension/demo/demo5.png) |
 
 | Arabic or Latin letters |  |
 |---|---|
-| ![Latin script](demo/demo5.png) | |
+| ![Latin script](Front-end/darija-chrome-extension/demo/demo5.png) | |
 
 ---
 
@@ -116,7 +111,7 @@ Username: 3-32 chars `[A-Za-z0-9_.-]`; password: 8-72 chars.
 | 502 | LLM failure or unusable answer |
 | 500 | unexpected error (details only in the server logs) |
 
-Postman collection: `docs/postman_collection.json`, quick tests: `docs/requests.http`.
+Postman collection: [`Back-end/docs/postman_collection.json`](Back-end/docs/postman_collection.json), quick tests: [`Back-end/docs/requests.http`](Back-end/docs/requests.http).
 
 ---
 
@@ -124,7 +119,7 @@ Postman collection: `docs/postman_collection.json`, quick tests: `docs/requests.
 
 ### Who can do what
 
-![Use case diagram](usecase.png)
+![Use case diagram](Back-end/docs/images/usecase.png)
 
 Visitors can register and check the health. Users sign in and translate (by selecting text or typing it). The admin is created at startup from `APP_USER` / `APP_PASSWORD`. Self-registration can only create plain users.
 
@@ -132,23 +127,23 @@ Visitors can register and check the health. Users sign in and translate (by sele
 
 **1. Authentication and rate limiting**: Spring Security checks the Basic credentials against the BCrypt hash in SQLite (`401`), then the rate limiter allows 30 requests per minute per user (`429`).
 
-![Sequence 1](Sequencediagrams/1.png)
+![Sequence 1](Back-end/docs/images/Sequencediagrams/1.png)
 
 **2. Prompt and LLM call**: the service checks the text length (`413`), builds the prompt and calls Gemini, with one retry on `429`/`5xx` (`502` if it still fails).
 
-![Sequence 2](Sequencediagrams/2.png)
+![Sequence 2](Back-end/docs/images/Sequencediagrams/2.png)
 
 **3. Validation and response**: the parser extracts the JSON from the model's answer (`502` if unusable) and the translation is returned to the client.
 
-![Sequence 3](Sequencediagrams/3.png)
+![Sequence 3](Back-end/docs/images/Sequencediagrams/3.png)
 
 ### Register and sign in
 
-![Register and sign in](Sequencediagrams/Register and sign in.png)
+![Register and sign in](Back-end/docs/images/Sequencediagrams/Register%20and%20sign%20in.png)
 
 ### Code structure
 
-![Class diagram](Classdiagrame.png)
+![Class diagram](Back-end/docs/images/Classdiagrame.png)
 
 | Package | Role |
 |---|---|
@@ -222,19 +217,23 @@ Inspect it: `sqlite3 data/app.db "SELECT id, username, roles, enabled FROM users
 ## Tests
 
 ```bash
-mvn clean verify                          # backend (no real network calls: a stub LLM is used)
-cd chrome-extension && npm install && npm test   # extension (23 tests)
+cd Back-end && mvn clean verify
 ```
 
-They cover prompts, output parsing (including malformed output), the translation service, Gemini/Ollama clients, the rate limiter, SQLite repositories, and full-stack tests for 200/400/401/413/429/502, registration, login, CORS and OpenAPI.
+The backend tests cover prompts, output parsing (including malformed output), the translation service, Gemini/Ollama clients, the rate limiter, SQLite repositories, and full-stack tests for 200/400/401/413/429/502, registration, login, CORS and OpenAPI.
+
+The extension does not currently include an automated test runner. Load it unpacked in Chrome and verify the popup, selection bubble, context menu and authentication flows manually.
 
 ## Project structure
 
 ```
-├── pom.xml  Dockerfile  docker-compose.yml  .env.example
-├── docs/               Postman collection, requests.http, images
-├── chrome-extension/   Manifest V3 extension
-└── src/{main,test}     Java backend and tests
+├── README.md
+├── Back-end/
+│   ├── pom.xml  Dockerfile  docker-compose.yml  .env.example
+│   ├── docs/               Postman collection, requests.http, images
+│   └── src/{main,test}     Java backend and tests
+└── Front-end/
+    └── darija-chrome-extension/   Manifest V3 extension
 ```
 
 ## Limitations
