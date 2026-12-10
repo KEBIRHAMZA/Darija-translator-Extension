@@ -1,0 +1,8 @@
+target/
+data/
+*.db
+.git/
+.env
+.idea/
+.vscode/
+docs/

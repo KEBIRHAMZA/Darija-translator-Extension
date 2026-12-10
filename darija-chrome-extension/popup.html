@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Darija Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Darija Translator</h1>
+    <p id="status" class="status">Checking…</p>
+  </header>
+
+  <section class="translate">
+    <textarea id="input" rows="4" autofocus spellcheck="false"
+              placeholder="Type or paste text to translate…" aria-label="Text to translate"></textarea>
+    <div class="bar">
+      <span id="counter" class="counter">0 / 5000</span>
+      <button id="translate" class="primary" disabled>Translate</button>
+    </div>
+    <div id="result" class="result" hidden></div>
+    <p class="hint">Tip: press Ctrl+Enter (⌘+Enter on Mac) to translate.</p>
+  </section>
+
+  <label class="switch">
+    <input type="checkbox" id="autoTranslate">
+    <span>Translate automatically when I select text</span>
+  </label>
+
+  <div class="row">
+    <label>Script
+      <select id="script">
+        <option value="arabic">Arabic letters (كيداير)</option>
+        <option value="latin">Latin letters (kidayr)</option>
+      </select>
+    </label>
+    <label>From
+      <select id="sourceLanguage">
+        <option value="auto">Auto-detect</option>
+        <option value="English">English</option>
+        <option value="French">French</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Arabic">Arabic (MSA)</option>
+      </select>
+    </label>
+  </div>
+
+  <details id="account" open>
+    <summary>Account &amp; server</summary>
+    <label>Backend URL <input id="backendUrl" type="url" placeholder="http://localhost:8080" autocomplete="off"></label>
+    <label>Username <input id="username" autocomplete="username" spellcheck="false"></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+    <div class="buttons">
+      <button id="save" class="primary">Sign in</button>
+      <button id="register">Create account</button>
+    </div>
+  </details>
+
+  <p id="message" role="status"></p>
+  <p class="hint">Select text on any page, or right-click it and choose “Translate to Darija”.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

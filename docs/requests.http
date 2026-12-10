@@ -1,0 +1,51 @@
+### Variables (works in IntelliJ HTTP Client and VS Code REST Client)
+@host = http://localhost:8080
+@user = student
+@password = changeme
+
+### Health (public)
+GET {{host}}/api/health
+
+### Register a new user (public)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "alice", "password": "S3cretPass!" }
+
+### Who am I? (verifies credentials)
+GET {{host}}/api/me
+Authorization: Basic {{user}}:{{password}}
+
+### Translate, Arabic script (default)
+POST {{host}}/api/translate
+Authorization: Basic {{user}}:{{password}}
+Content-Type: application/json
+
+{ "text": "Good morning, where is the train station?", "sourceLanguage": "auto", "script": "arabic" }
+
+### Translate, Latin script (Arabizi)
+POST {{host}}/api/translate
+Authorization: Basic {{user}}:{{password}}
+Content-Type: application/json
+
+{ "text": "Hello, how are you?", "script": "latin" }
+
+### Translate from French
+POST {{host}}/api/translate
+Authorization: Basic {{user}}:{{password}}
+Content-Type: application/json
+
+{ "text": "Je voudrais un thé à la menthe, s'il vous plaît.", "sourceLanguage": "fr" }
+
+### Missing credentials -> 401 JSON
+POST {{host}}/api/translate
+Content-Type: application/json
+
+{ "text": "hello" }
+
+### Blank text -> 400 JSON
+POST {{host}}/api/translate
+Authorization: Basic {{user}}:{{password}}
+Content-Type: application/json
+
+{ "text": "   " }

@@ -1,0 +1,10 @@
+# Activate with: --spring.profiles.active=dev (or SPRING_PROFILES_ACTIVE=dev)
+app:
+  security:
+    seed-user:
+      username: ${APP_USER:student}
+      password: ${APP_PASSWORD:changeme}
+
+logging:
+  level:
+    com.example.darija: DEBUG

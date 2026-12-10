@@ -1,0 +1,26 @@
+# Build output
+target/
+*.log
+
+# Secrets / local configuration
+.env
+*.env.local
+
+# Local SQLite database files
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# IDE / OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Node (extension tests)
+node_modules/
